@@ -80,6 +80,9 @@
                             <value>Opportunity.Request_for_PreSales</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Opportunity.New_TE_Opportunity</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
