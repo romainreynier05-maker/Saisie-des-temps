@@ -27,4 +27,8 @@
         <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <tabSettings>
+        <tab>Presales_Time_Entry__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
 </PermissionSet>
