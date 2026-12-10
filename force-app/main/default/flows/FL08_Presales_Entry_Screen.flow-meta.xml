@@ -664,9 +664,14 @@
         <expression>AND({!ParentPrefix} &lt;&gt; &quot;006&quot;, {!ParentPrefix} &lt;&gt; &quot;500&quot;)</expression>
     </formulas>
     <formulas>
+        <name>ParentRecordId</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!existingEntry.Id}), {!recordId}, IF(NOT(ISBLANK({!existingEntry.Opportunity__c})), {!existingEntry.Opportunity__c}, IF(NOT(ISBLANK({!existingEntry.Case__c})), {!existingEntry.Case__c}, &quot;&quot;)))</expression>
+    </formulas>
+    <formulas>
         <name>ParentPrefix</name>
         <dataType>String</dataType>
-        <expression>LEFT({!recordId}, 3)</expression>
+        <expression>LEFT({!ParentRecordId}, 3)</expression>
     </formulas>
     <formulas>
         <name>RecordTypeName</name>
@@ -866,13 +871,57 @@
         <object>Presales_Time_Entry__c</object>
     </recordCreates>
     <recordLookups>
+        <name>Get_Parent_Opportunity</name>
+        <label>Lire l&apos;opportunité parente</label>
+        <locationX>176</locationX>
+        <locationY>1640</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Parent_Case</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ParentRecordId</elementReference>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <outputReference>ParentOpportunity</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Parent_Case</name>
+        <label>Lire le dossier parent</label>
+        <locationX>176</locationX>
+        <locationY>1645</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Screen_Form</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ParentRecordId</elementReference>
+            </value>
+        </filters>
+        <object>Case</object>
+        <outputReference>ParentCase</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>CaseNumber</queriedFields>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Consultant</name>
         <label>Lire le consultant</label>
         <locationX>176</locationX>
         <locationY>1650</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Screen_Form</targetReference>
+            <targetReference>Get_Parent_Opportunity</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -915,6 +964,8 @@
         <queriedFields>Date__c</queriedFields>
         <queriedFields>Comments__c</queriedFields>
         <queriedFields>Consultant__c</queriedFields>
+        <queriedFields>Opportunity__c</queriedFields>
+        <queriedFields>Case__c</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_RecordType</name>
@@ -1037,6 +1088,52 @@
                     <operator>IsNull</operator>
                     <rightValue>
                         <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>ParentOppText</name>
+            <fieldText>Opportunité : {!ParentOpportunity.Name}</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ParentPrefix</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>006</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>ParentCaseText</name>
+            <fieldText>Dossier : {!ParentCase.CaseNumber}</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ParentPrefix</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>500</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -1335,6 +1432,22 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <scale>2</scale>
+    </variables>
+    <variables>
+        <name>ParentOpportunity</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>ParentCase</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
     </variables>
     <variables>
         <name>existingEntry</name>
