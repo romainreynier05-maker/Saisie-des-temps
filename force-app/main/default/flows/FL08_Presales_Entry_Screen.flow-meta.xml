@@ -175,7 +175,7 @@
     </assignments>
     <choices>
         <name>Choice_ActCode_ANCH</name>
-        <choiceText>ANCH</choiceText>
+        <choiceText>Anti-churn</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>ANCH</stringValue>
@@ -183,7 +183,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_COORD</name>
-        <choiceText>COORD</choiceText>
+        <choiceText>Suivi et coordination Oppy</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>COORD</stringValue>
@@ -191,7 +191,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_DEMO</name>
-        <choiceText>DEMO</choiceText>
+        <choiceText>Présentation &amp; Atelier</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>DEMO</stringValue>
@@ -199,7 +199,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_EXT</name>
-        <choiceText>EXT</choiceText>
+        <choiceText>Echange conseil &amp; partenaire hors Oppy</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>EXT</stringValue>
@@ -207,7 +207,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_FD</name>
-        <choiceText>FD</choiceText>
+        <choiceText>Formation donnée</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>FD</stringValue>
@@ -215,7 +215,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_FI</name>
-        <choiceText>FI</choiceText>
+        <choiceText>Autoformation et veille</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>FI</stringValue>
@@ -223,7 +223,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_FR</name>
-        <choiceText>FR</choiceText>
+        <choiceText>Formation reçue</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>FR</stringValue>
@@ -231,7 +231,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_MNGT</name>
-        <choiceText>MNGT</choiceText>
+        <choiceText>Management</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>MNGT</stringValue>
@@ -239,7 +239,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_PREP</name>
-        <choiceText>PREP</choiceText>
+        <choiceText>Préparation démo &amp; atelier</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>PREP</stringValue>
@@ -247,7 +247,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_QUAL</name>
-        <choiceText>QUAL</choiceText>
+        <choiceText>Qualification Oppy</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>QUAL</stringValue>
@@ -255,7 +255,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_REP</name>
-        <choiceText>REP</choiceText>
+        <choiceText>Réponse RFI/RFP</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>REP</stringValue>
@@ -263,7 +263,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_REU</name>
-        <choiceText>REU</choiceText>
+        <choiceText>Réunion hors Oppy</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>REU</stringValue>
@@ -271,7 +271,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_SAV</name>
-        <choiceText>SAV</choiceText>
+        <choiceText>Activité après-vente hors Oppy / sur Oppy</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>SAV</stringValue>
@@ -279,7 +279,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_SUPP</name>
-        <choiceText>SUPP</choiceText>
+        <choiceText>Supports &amp; chantiers AVV</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>SUPP</stringValue>
@@ -287,7 +287,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_TRSF</name>
-        <choiceText>TRSF</choiceText>
+        <choiceText>Transfert de dossier PS &amp; VAR</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>TRSF</stringValue>
@@ -295,7 +295,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_ZABS</name>
-        <choiceText>ZABS</choiceText>
+        <choiceText>Absences</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>ZABS</stringValue>
@@ -303,7 +303,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_ZACG</name>
-        <choiceText>ZACG</choiceText>
+        <choiceText>Congés</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>ZACG</stringValue>
@@ -311,7 +311,7 @@
     </choices>
     <choices>
         <name>Choice_ActCode_ZREP</name>
-        <choiceText>ZREP</choiceText>
+        <choiceText>Repos forfait jours</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>ZREP</stringValue>
