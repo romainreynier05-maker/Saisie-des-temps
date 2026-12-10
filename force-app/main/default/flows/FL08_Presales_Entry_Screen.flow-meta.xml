@@ -541,7 +541,7 @@
             <name>Submit_Edit</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>SaveMode_Screen</leftValueReference>
+                <leftValueReference>SaveMode</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>SaveAndSubmit</stringValue>
@@ -606,7 +606,7 @@
             <name>Submit_New</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>SaveMode_Screen</leftValueReference>
+                <leftValueReference>SaveMode</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>SaveAndSubmit</stringValue>
@@ -1263,17 +1263,14 @@
                 </width>
             </styleProperties>
         </fields>
-        <fields>
-            <name>SaveMode_Screen</name>
-            <choiceReferences>Choice_Save</choiceReferences>
-            <choiceReferences>Choice_Save_And_Submit</choiceReferences>
-            <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>SaveMode</elementReference>
-            </defaultValue>
-            <fieldText>Enregistrement</fieldText>
-            <fieldType>RadioButtons</fieldType>
-            <isRequired>true</isRequired>
+                <fields>
+            <name>SaveChoice</name>
+            <extensionName>c:presalesSaveChoice</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <outputParameters>
+                <assignToReference>SaveMode</assignToReference>
+                <name>value</name>
+            </outputParameters>
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1283,7 +1280,7 @@
                 </width>
             </styleProperties>
         </fields>
-        <showFooter>true</showFooter>
+        <showFooter>false</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <startElementReference>Init_Defaults</startElementReference>
