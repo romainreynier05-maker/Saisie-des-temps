@@ -162,7 +162,9 @@
     </nameField>
     <pluralLabel>Presales Time Entries</pluralLabel>
     <recordTypeTrackHistory>false</recordTypeTrackHistory>
-    <searchLayouts></searchLayouts>
+    <searchLayouts>
+        <listViewButtons>Mass_Approve_TE</listViewButtons>
+    </searchLayouts>
     <sharingModel>Private</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>

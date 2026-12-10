@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <availability>online</availability>
+    <fullName>Mass_Approve_TE</fullName>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Mass Approve TE</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/FL09_Presales_Mass_Approve?recordIds={!GETRECORDIDS($ObjectType.Presales_Time_Entry__c)}</url>
+</WebLink>

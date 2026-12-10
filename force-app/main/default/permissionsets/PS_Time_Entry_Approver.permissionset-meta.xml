@@ -31,4 +31,8 @@
         <tab>Presales_Time_Entry__c</tab>
         <visibility>Available</visibility>
     </tabSettings>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>FL09_Presales_Mass_Approve</flow>
+    </flowAccesses>
 </PermissionSet>
