@@ -35,4 +35,8 @@
         <enabled>true</enabled>
         <flow>FL09_Presales_Mass_Approve</flow>
     </flowAccesses>
+    <classAccesses>
+        <apexClass>PresalesMassApprove</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
 </PermissionSet>

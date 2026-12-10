@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <fullName>New_TE_Saisie</fullName>
+    <linkType>url</linkType>
+    <masterLabel>Nouvelle saisie (Save as draft / Save and submit)</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/FL08_Presales_Entry_Screen</url>
+</WebLink>

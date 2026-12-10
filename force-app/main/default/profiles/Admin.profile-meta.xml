@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Presales_Time_Entry__c-TE Activity Layout</layout>
+        <recordType>Presales_Time_Entry__c.Activity</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Presales_Time_Entry__c-TE Activity Manager Layout</layout>
+        <recordType>Presales_Time_Entry__c.Activity_Manager</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Presales_Time_Entry__c-TE Case Layout</layout>
+        <recordType>Presales_Time_Entry__c.Case</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Presales_Time_Entry__c-TE Opportunity Layout</layout>
+        <recordType>Presales_Time_Entry__c.Opportunity</recordType>
+    </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Presales_Time_Entry__c.Activity</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Presales_Time_Entry__c.Activity_Manager</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Presales_Time_Entry__c.Case</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Presales_Time_Entry__c.Opportunity</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</Profile>

@@ -163,6 +163,7 @@
     <pluralLabel>Presales Time Entries</pluralLabel>
     <recordTypeTrackHistory>false</recordTypeTrackHistory>
     <searchLayouts>
+        <listViewButtons>New_TE_Saisie</listViewButtons>
         <listViewButtons>Mass_Approve_TE</listViewButtons>
     </searchLayouts>
     <sharingModel>Private</sharingModel>

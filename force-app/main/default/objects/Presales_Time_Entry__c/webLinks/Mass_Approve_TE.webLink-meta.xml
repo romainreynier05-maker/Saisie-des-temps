@@ -8,5 +8,5 @@
     <masterLabel>Mass Approve TE</masterLabel>
     <openType>replace</openType>
     <protected>false</protected>
-    <url>/flow/FL09_Presales_Mass_Approve?recordIds={!GETRECORDIDS($ObjectType.Presales_Time_Entry__c)}</url>
+    <url>/flow/FL09_Presales_Mass_Approve?recordIdsText={!GETRECORDIDS($ObjectType.Presales_Time_Entry__c)}</url>
 </WebLink>
