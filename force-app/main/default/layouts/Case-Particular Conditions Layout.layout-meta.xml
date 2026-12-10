@@ -230,6 +230,7 @@
         <fields>Date__c</fields>
         <fields>Action_Code__c</fields>
         <fields>Duration__c</fields>
+        <fields>Consultant__c</fields>
         <fields>Status__c</fields>
         <relatedList>Presales_Time_Entry__c.Case__c</relatedList>
     </relatedLists>
