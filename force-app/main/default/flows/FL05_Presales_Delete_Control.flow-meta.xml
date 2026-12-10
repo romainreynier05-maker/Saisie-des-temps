@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Bloquer_Suppression</name>
+        <label>Bloquer suppression</label>
+        <locationX>176</locationX>
+        <locationY>400</locationY>
+        <customErrorMessages>
+            <errorMessage>Seules les fiches en Draft peuvent être supprimées.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Administrateur_Ou_Non</name>
+        <label>Utilisateur sans Adjust_Approved_Time_Entry ?</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <defaultConnectorLabel>Administrateur, suppression autorisée</defaultConnectorLabel>
+        <rules>
+            <name>Non_Administrateur</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Adjust_Approved_Time_Entry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Bloquer_Suppression</targetReference>
+            </connector>
+            <label>Non administrateur</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Statut_Verrouille</name>
+        <label>Statut Submitted ou Approved ?</label>
+        <locationX>176</locationX>
+        <locationY>100</locationY>
+        <defaultConnectorLabel>Suppression autorisée</defaultConnectorLabel>
+        <rules>
+            <name>Status_Submitted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Submitted</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Administrateur_Ou_Non</targetReference>
+            </connector>
+            <label>Submitted</label>
+        </rules>
+        <rules>
+            <name>Status_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Administrateur_Ou_Non</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+    </decisions>
+    <description>Contrôle de suppression (architecture 2.7, FL-05, décision Marc 2026-12-10). Avant suppression : bloque si Status__c est Submitted ou Approved, sauf pour un utilisateur ayant la permission Adjust_Approved_Time_Entry (administrateur). Les fiches en Draft restent supprimables par le Presales.</description>
+    <interviewLabel>FL05 Presales Delete Control {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>FL05 Presales Delete Control</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Statut_Verrouille</targetReference>
+        </connector>
+        <object>Presales_Time_Entry__c</object>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>InvalidDraft</status>
+</Flow>

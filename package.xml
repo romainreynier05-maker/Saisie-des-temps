@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types>
+    <members>Presales_Time_Entry__c.Action_Code__c</members>
+    <members>Presales_Time_Entry__c.Activity_Type__c</members>
+    <members>Presales_Time_Entry__c.Approval_Date__c</members>
+    <members>Presales_Time_Entry__c.Approved_By__c</members>
+    <members>Presales_Time_Entry__c.Case__c</members>
+    <members>Presales_Time_Entry__c.Comments__c</members>
+    <members>Presales_Time_Entry__c.Consultant_Manager__c</members>
+    <members>Presales_Time_Entry__c.Consultant__c</members>
+    <members>Presales_Time_Entry__c.Current_User_Is_Manager__c</members>
+    <members>Presales_Time_Entry__c.Date__c</members>
+    <members>Presales_Time_Entry__c.Duration__c</members>
+    <members>Presales_Time_Entry__c.Is_Team_Entry__c</members>
+    <members>Presales_Time_Entry__c.Opportunity__c</members>
+    <members>Presales_Time_Entry__c.Qualification__c</members>
+    <members>Presales_Time_Entry__c.Rejection_Reason__c</members>
+    <members>Presales_Time_Entry__c.Status__c</members>
+    <name>CustomField</name>
+  </types>
+  <types>
+    <members>Presales_Time_Entry__c</members>
+    <name>CustomObject</name>
+  </types>
+  <types>
+    <members>Adjust_Approved_Time_Entry</members>
+    <members>Approve_Time_Entry</members>
+    <members>Bypass_Time_Entry_Date_Lock</members>
+    <name>CustomPermission</name>
+  </types>
+  <types>
+    <members>Presales_Time_Entry__c</members>
+    <name>CustomTab</name>
+  </types>
+  <types>
+    <members>Case_Record_Page</members>
+    <members>Case_Record_Page_PreSales</members>
+    <members>Opportunity_Record_Page</members>
+    <members>Opportunity_Record_Page1</members>
+    <members>Opportunity_Record_Page_for_Prod</members>
+    <name>FlexiPage</name>
+  </types>
+  <types>
+    <members>FL01_Presales_Init</members>
+    <members>FL02_Presales_Approval_Mark</members>
+    <members>FL03_Presales_Share</members>
+    <members>FL04_User_Manager_Share</members>
+    <members>FL05_Presales_Delete_Control</members>
+    <members>FL06_Presales_Submit</members>
+    <members>FL07_Presales_Rejected_Notify</members>
+    <members>FL08_Presales_Entry_Screen</members>
+    <members>SF_Partage_TE</members>
+    <name>Flow</name>
+  </types>
+  <types>
+    <members>Time_Entry_Managers</members>
+    <name>Group</name>
+  </types>
+  <types>
+    <members>Case-Case Layout</members>
+    <members>Case-Exceptional Date Request Layout</members>
+    <members>Case-PS Additional Order</members>
+    <members>Case-Particular Conditions Layout</members>
+    <members>Case-PreSales Case Layout</members>
+    <members>Case-Professional Services Request Layout</members>
+    <members>Opportunity-Opportunity Layout</members>
+    <members>Opportunity-Opportunity Layout Cegid Sales</members>
+    <members>Opportunity-Oppy Lead Layout</members>
+    <members>Opportunity-SBQQ__CPQ Opportunity Layout</members>
+    <members>Presales_Time_Entry__c-TE Activity Layout</members>
+    <members>Presales_Time_Entry__c-TE Activity Manager Layout</members>
+    <members>Presales_Time_Entry__c-TE Case Layout</members>
+    <members>Presales_Time_Entry__c-TE Opportunity Layout</members>
+    <name>Layout</name>
+  </types>
+  <types>
+    <members>Presales_Time_Entry__c.My_Team_Activity_This_Month</members>
+    <members>Presales_Time_Entry__c.My_Time_Entries</members>
+    <members>Presales_Time_Entry__c.Time_Entries_Pending_Approval</members>
+    <name>ListView</name>
+  </types>
+  <types>
+    <members>PS_Time_Entry_Admin</members>
+    <members>PS_Time_Entry_Approver</members>
+    <members>PS_Time_Entry_Presales</members>
+    <name>PermissionSet</name>
+  </types>
+  <types>
+    <members>PSG_Time_Entry_Manager</members>
+    <name>PermissionSetGroup</name>
+  </types>
+  <types>
+    <members>Cegid Sales</members>
+    <members>Cegid Viewer</members>
+    <name>Profile</name>
+  </types>
+  <types>
+    <members>Case.New_TE_Case</members>
+    <members>Opportunity.New_TE_Opportunity</members>
+    <members>Presales_Time_Entry__c.Submit</members>
+    <name>QuickAction</name>
+  </types>
+  <types>
+    <members>Presales_Time_Entry__c.Activity</members>
+    <members>Presales_Time_Entry__c.Activity_Manager</members>
+    <members>Presales_Time_Entry__c.Case</members>
+    <members>Presales_Time_Entry__c.Opportunity</members>
+    <name>RecordType</name>
+  </types>
+  <types>
+    <members>Presales_Time_Entry__c.VR_01_Rattachement</members>
+    <members>Presales_Time_Entry__c.VR_02a_Qualification</members>
+    <members>Presales_Time_Entry__c.VR_02b_Activity_Type</members>
+    <members>Presales_Time_Entry__c.VR_02c_Action_Code</members>
+    <members>Presales_Time_Entry__c.VR_03_Duree</members>
+    <members>Presales_Time_Entry__c.VR_04_Fenetre_Saisie</members>
+    <members>Presales_Time_Entry__c.VR_05_Verrou</members>
+    <members>Presales_Time_Entry__c.VR_06_Approbation</members>
+    <members>Presales_Time_Entry__c.VR_07a_Rejet_Droit</members>
+    <members>Presales_Time_Entry__c.VR_07b_Rejet_Motif</members>
+    <members>Presales_Time_Entry__c.VR_08_Code_MNGT</members>
+    <members>Presales_Time_Entry__c.VR_09_Consultant</members>
+    <members>Presales_Time_Entry__c.VR_10_Transition_Statut</members>
+    <members>Presales_Time_Entry__c.VR_11_Soumission</members>
+    <name>ValidationRule</name>
+  </types>
+  <version>68.0</version>
+</Package>

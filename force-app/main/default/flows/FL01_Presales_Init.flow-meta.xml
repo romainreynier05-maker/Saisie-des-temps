@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Draft_And_Clear_Marks</name>
+        <label>Set Draft And Clear Marks</label>
+        <locationX>176</locationX>
+        <locationY>100</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approved_By__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approval_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Rejection_Reason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Owner_From_Consultant</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Owner_From_Consultant</name>
+        <label>Set Owner From Consultant</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Consultant__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Is_Consultant_Changed</name>
+        <label>Consultant modifié ?</label>
+        <locationX>176</locationX>
+        <locationY>400</locationY>
+        <defaultConnectorLabel>Consultant inchangé</defaultConnectorLabel>
+        <rules>
+            <name>Consultant_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Consultant__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Consultant__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Owner_From_Consultant</targetReference>
+            </connector>
+            <label>Consultant modifié</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Create</name>
+        <label>Création ?</label>
+        <locationX>176</locationX>
+        <locationY>300</locationY>
+        <defaultConnector>
+            <targetReference>Is_Consultant_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Mise à jour</defaultConnectorLabel>
+        <rules>
+            <name>Creation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Draft_And_Clear_Marks</targetReference>
+            </connector>
+            <label>Création</label>
+        </rules>
+    </decisions>
+    <description>Initialisation avant enregistrement (architecture 2.7, FL-01). Création : statut Draft forcé, marques d&apos;approbation vidées (CA-06). Création et changement de Consultant : propriétaire aligné sur le Consultant.</description>
+    <interviewLabel>FL01 Presales Init {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>FL01 Presales Init</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Create</targetReference>
+        </connector>
+        <object>Presales_Time_Entry__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

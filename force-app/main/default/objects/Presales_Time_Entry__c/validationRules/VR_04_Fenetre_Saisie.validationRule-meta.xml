@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_04_Fenetre_Saisie</fullName>
+    <active>true</active>
+    <description>Fenêtre de saisie : mois clos, sauf administrateur (Bypass) ou manager (Current_User_Is_Manager__c).</description>
+    <errorConditionFormula>AND(NOT($Permission.Bypass_Time_Entry_Date_Lock), NOT(Current_User_Is_Manager__c), Date__c &lt; IF(DAY(TODAY()) &lt;= 4, ADDMONTHS(DATE(YEAR(TODAY()), MONTH(TODAY()), 1), -1), DATE(YEAR(TODAY()), MONTH(TODAY()), 1)))</errorConditionFormula>
+    <errorDisplayField>Date__c</errorDisplayField>
+    <errorMessage>Le mois sélectionné est clos (saisie possible jusqu&apos;au 4 du mois suivant).</errorMessage>
+</ValidationRule>

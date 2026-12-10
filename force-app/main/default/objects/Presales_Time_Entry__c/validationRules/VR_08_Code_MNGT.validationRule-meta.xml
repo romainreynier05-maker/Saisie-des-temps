@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_08_Code_MNGT</fullName>
+    <active>true</active>
+    <description>Code MNGT réservé aux managers et aux administrateurs.</description>
+    <errorConditionFormula>AND(OR(ISNEW(), ISCHANGED(Action_Code__c)), ISPICKVAL(Action_Code__c, &apos;MNGT&apos;), NOT($Permission.Adjust_Approved_Time_Entry), NOT(Current_User_Is_Manager__c))</errorConditionFormula>
+    <errorDisplayField>Action_Code__c</errorDisplayField>
+    <errorMessage>Ce code est réservé aux managers.</errorMessage>
+</ValidationRule>

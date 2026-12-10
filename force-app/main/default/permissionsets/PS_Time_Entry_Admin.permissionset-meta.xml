@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Adjust_Approved_Time_Entry</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Time_Entry_Date_Lock</name>
+    </customPermissions>
+    <description>Administrateurs uniquement (M1) : ajustement des fiches Approved et contournement de la fenêtre de saisie. Sert de marqueur administrateur. Ne jamais attribuer aux managers.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS Time Entry Admin</label>
+</PermissionSet>

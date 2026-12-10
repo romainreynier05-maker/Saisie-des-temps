@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_07b_Rejet_Motif</fullName>
+    <active>true</active>
+    <description>Passage à Rejected sans motif.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Status__c, &apos;Rejected&apos;), ISCHANGED(Status__c), ISBLANK(Rejection_Reason__c))</errorConditionFormula>
+    <errorDisplayField>Rejection_Reason__c</errorDisplayField>
+    <errorMessage>Indiquez le motif du rejet.</errorMessage>
+</ValidationRule>

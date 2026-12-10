@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Rejection_Email</name>
+        <label>Envoyer l&apos;email de rejet</label>
+        <locationX>176</locationX>
+        <locationY>100</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Owner_User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>Subject_Text</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Body_Text</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>DefaultWorkflowUser</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_Newly_Rejected</name>
+        <label>Passage à Rejected ?</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <defaultConnectorLabel>Pas un rejet</defaultConnectorLabel>
+        <rules>
+            <name>Newly_Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Owner</targetReference>
+            </connector>
+            <label>Nouveau rejet</label>
+        </rules>
+    </decisions>
+    <description>Notification du Presales au rejet (architecture 2.7, FL-07, CA-18). Volet email uniquement en V1 : la notification Salesforce (type personnalisé) demande l&apos;Id du CustomNotificationType de l&apos;org, non ajouté au repo (point ouvert). Les paramètres emailSimple sont à valider en checkOnly.</description>
+    <formulas>
+        <name>Body_Text</name>
+        <dataType>String</dataType>
+        <expression>&quot;Votre fiche &quot; &amp; {!$Record.Name} &amp; &quot; a été rejetée. Motif : &quot; &amp; {!$Record.Rejection_Reason__c} &amp; &quot;. Lien : &quot; &amp; LEFT({!$Api.Partner_Server_URL_430}, FIND(&quot;/services&quot;, {!$Api.Partner_Server_URL_430}) - 1) &amp; &quot;/&quot; &amp; {!$Record.Id}</expression>
+    </formulas>
+    <formulas>
+        <name>Subject_Text</name>
+        <dataType>String</dataType>
+        <expression>&quot;Fiche de temps rejetée : &quot; &amp; {!$Record.Name}</expression>
+    </formulas>
+    <interviewLabel>FL07 Presales Rejected Notify {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>FL07 Presales Rejected Notify</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Owner</name>
+        <label>Lire le propriétaire</label>
+        <locationX>176</locationX>
+        <locationY>300</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Send_Rejection_Email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </filters>
+        <object>User</object>
+        <outputReference>Owner_User</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Newly_Rejected</targetReference>
+        </connector>
+        <object>Presales_Time_Entry__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>Owner_User</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+</Flow>

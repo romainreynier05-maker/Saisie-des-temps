@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Managers de saisie des temps : PS_Time_Entry_Presales et PS_Time_Entry_Approver. Ne contient jamais PS_Time_Entry_Admin.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG Time Entry Manager</label>
+    <permissionSets>PS_Time_Entry_Approver</permissionSets>
+    <permissionSets>PS_Time_Entry_Presales</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

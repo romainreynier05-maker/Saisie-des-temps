@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Droit de décision : approuver ou rejeter une fiche Submitted (avec manager direct ou administrateur, architecture 2.5 et M9).</description>
+    <isLicensed>false</isLicensed>
+    <label>Approve Time Entry</label>
+</CustomPermission>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Clear_Approval_Mark</name>
+        <label>Clear Approval Mark</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approved_By__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approval_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Approval_Mark</name>
+        <label>Set Approval Mark</label>
+        <locationX>176</locationX>
+        <locationY>100</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approved_By__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approval_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Is_Approved</name>
+        <label>Statut Approved ?</label>
+        <locationX>176</locationX>
+        <locationY>300</locationY>
+        <defaultConnector>
+            <targetReference>Clear_Approval_Mark</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Draft, Rejected ou Submitted</defaultConnectorLabel>
+        <rules>
+            <name>Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Approval_Mark</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Status_Changed</name>
+        <label>Statut modifié ?</label>
+        <locationX>176</locationX>
+        <locationY>400</locationY>
+        <defaultConnectorLabel>Statut inchangé</defaultConnectorLabel>
+        <rules>
+            <name>Status_Has_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Approved</targetReference>
+            </connector>
+            <label>Statut modifié</label>
+        </rules>
+    </decisions>
+    <description>Marque d&apos;approbation (architecture 2.7, FL-02, RG-21, RG-22). Approved : Approved_By et Approval_Date renseignés. Draft ou Rejected : marques effacées. Rejection_Reason n&apos;est pas effacée (M6).</description>
+    <interviewLabel>FL02 Presales Approval Mark {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>FL02 Presales Approval Mark</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Status_Changed</targetReference>
+        </connector>
+        <object>Presales_Time_Entry__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

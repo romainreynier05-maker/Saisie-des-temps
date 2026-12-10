@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Code__c</fullName>
+    <label>Action Code</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ANCH</fullName>
+                <default>false</default>
+                <label>Anti-churn</label>
+            </value>
+            <value>
+                <fullName>COORD</fullName>
+                <default>false</default>
+                <label>Suivi et coordination Oppy</label>
+            </value>
+            <value>
+                <fullName>DEMO</fullName>
+                <default>false</default>
+                <label>Présentation &amp; Atelier</label>
+            </value>
+            <value>
+                <fullName>EXT</fullName>
+                <default>false</default>
+                <label>Echange conseil &amp; partenaire hors Oppy</label>
+            </value>
+            <value>
+                <fullName>FD</fullName>
+                <default>false</default>
+                <label>Formation donnée</label>
+            </value>
+            <value>
+                <fullName>FI</fullName>
+                <default>false</default>
+                <label>Autoformation et veille</label>
+            </value>
+            <value>
+                <fullName>FR</fullName>
+                <default>false</default>
+                <label>Formation reçue</label>
+            </value>
+            <value>
+                <fullName>MNGT</fullName>
+                <default>false</default>
+                <label>Management</label>
+            </value>
+            <value>
+                <fullName>PREP</fullName>
+                <default>false</default>
+                <label>Préparation démo &amp; atelier</label>
+            </value>
+            <value>
+                <fullName>QUAL</fullName>
+                <default>false</default>
+                <label>Qualification Oppy</label>
+            </value>
+            <value>
+                <fullName>REP</fullName>
+                <default>false</default>
+                <label>Réponse RFI/RFP</label>
+            </value>
+            <value>
+                <fullName>REU</fullName>
+                <default>false</default>
+                <label>Réunion hors Oppy</label>
+            </value>
+            <value>
+                <fullName>SAV</fullName>
+                <default>false</default>
+                <label>Activité après-vente hors Oppy / sur Oppy</label>
+            </value>
+            <value>
+                <fullName>SUPP</fullName>
+                <default>false</default>
+                <label>Supports &amp; chantiers AVV</label>
+            </value>
+            <value>
+                <fullName>TRSF</fullName>
+                <default>false</default>
+                <label>Transfert de dossier PS &amp; VAR</label>
+            </value>
+            <value>
+                <fullName>ZABS</fullName>
+                <default>false</default>
+                <label>Absences</label>
+            </value>
+            <value>
+                <fullName>ZACG</fullName>
+                <default>false</default>
+                <label>Congés</label>
+            </value>
+            <value>
+                <fullName>ZREP</fullName>
+                <default>false</default>
+                <label>Repos forfait jours</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

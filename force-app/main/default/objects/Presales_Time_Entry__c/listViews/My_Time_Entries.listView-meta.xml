@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Time_Entries</fullName>
+    <columns>NAME</columns>
+    <columns>Consultant__c</columns>
+    <columns>Opportunity__c</columns>
+    <columns>Case__c</columns>
+    <columns>Activity_Type__c</columns>
+    <columns>Action_Code__c</columns>
+    <columns>Qualification__c</columns>
+    <columns>Duration__c</columns>
+    <columns>Date__c</columns>
+    <columns>Status__c</columns>
+    <columns>Approved_By__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>My Time Entries</label>
+</ListView>

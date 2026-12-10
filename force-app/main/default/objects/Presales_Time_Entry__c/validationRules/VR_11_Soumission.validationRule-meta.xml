@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_11_Soumission</fullName>
+    <active>true</active>
+    <description>Soumission (Submitted) : statut précédent Draft ou Rejected, et fiche propre ou directe.</description>
+    <errorConditionFormula>AND(NOT(ISNEW()), ISCHANGED(Status__c), ISPICKVAL(Status__c, &apos;Submitted&apos;), OR(NOT(OR(ISPICKVAL(PRIORVALUE(Status__c), &apos;Draft&apos;), ISPICKVAL(PRIORVALUE(Status__c), &apos;Rejected&apos;))), AND(Consultant__c &lt;&gt; $User.Id, NOT(AND(Current_User_Is_Manager__c, Consultant__r.ManagerId = $User.Id)))))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Soumission possible que pour vos fiches, ou celles de vos directs, en Draft ou Rejected.</errorMessage>
+</ValidationRule>

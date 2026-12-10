@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Entries_Pending_Approval</fullName>
+    <columns>NAME</columns>
+    <columns>Consultant__c</columns>
+    <columns>Opportunity__c</columns>
+    <columns>Case__c</columns>
+    <columns>Activity_Type__c</columns>
+    <columns>Action_Code__c</columns>
+    <columns>Qualification__c</columns>
+    <columns>Duration__c</columns>
+    <columns>Date__c</columns>
+    <columns>Status__c</columns>
+    <columns>Approved_By__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Is_Team_Entry__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Submitted</value>
+    </filters>
+    <label>Time Entries Pending Approval</label>
+    <sharedTo>
+        <group>Time_Entry_Managers</group>
+    </sharedTo>
+</ListView>
