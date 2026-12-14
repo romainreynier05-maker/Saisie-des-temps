@@ -76,6 +76,9 @@
         <label>Manager différent du propriétaire ?</label>
         <locationX>176</locationX>
         <locationY>500</locationY>
+        <defaultConnector>
+            <targetReference>Loop_Shares</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Propriétaire = manager</defaultConnectorLabel>
         <rules>
             <name>Not_Owner</name>
@@ -91,6 +94,31 @@
                 <targetReference>Build_Share</targetReference>
             </connector>
             <label>Différent</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Old_Shares</name>
+        <label>Des anciens partages existent ?</label>
+        <locationX>176</locationX>
+        <locationY>1050</locationY>
+        <defaultConnectorLabel>Aucun ancien partage</defaultConnectorLabel>
+        <defaultConnector>
+            <targetReference>Get_Consultant</targetReference>
+        </defaultConnector>
+        <rules>
+            <name>Old_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OldShares</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_Old_Shares</targetReference>
+            </connector>
+            <label>Anciens partages trouvés</label>
         </rules>
     </decisions>
     <decisions>
@@ -193,7 +221,7 @@
         <locationY>1100</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Delete_Old_Shares</targetReference>
+            <targetReference>Has_Old_Shares</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -215,7 +243,7 @@
         <queriedFields>Id</queriedFields>
     </recordLookups>
     <startElementReference>Collect_Entry_Ids</startElementReference>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>ConsultantId</name>
         <dataType>String</dataType>
