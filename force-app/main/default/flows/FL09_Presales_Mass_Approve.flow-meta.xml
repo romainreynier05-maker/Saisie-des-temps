@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
-    <description>Approuve en masse les Presales Time Entry Submitted sélectionnées dans la liste (via la classe PresalesMassApprove). Le statut Approved déclenche FL02.</description>
-    <interviewLabel>FL09 Presales Mass Approve {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>FL09 Presales Mass Approve</label>
-    <processType>Flow</processType>
-    <startElementReference>Approve_Entries</startElementReference>
-    <status>Active</status>
     <actionCalls>
         <name>Approve_Entries</name>
         <label>Approuver les entrées</label>
         <locationX>176</locationX>
-        <locationY>100</locationY>
+        <locationY>250</locationY>
         <actionName>PresalesMassApprove</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -19,11 +13,45 @@
         </connector>
         <nameSegment>PresalesMassApprove</nameSegment>
     </actionCalls>
+    <decisions>
+        <name>Check_Permission</name>
+        <label>Droit d'approbation ?</label>
+        <locationX>176</locationX>
+        <locationY>50</locationY>
+        <defaultConnector>
+            <targetReference>Denied_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Refusé</defaultConnectorLabel>
+        <rules>
+            <name>Allowed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CanApprove</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Approve_Entries</targetReference>
+            </connector>
+            <label>Autorisé</label>
+        </rules>
+    </decisions>
+    <description>Approuve en masse les Presales Time Entry Submitted de l'équipe (via la classe PresalesMassApprove). Réservé aux utilisateurs ayant le droit Approve_Time_Entry. Le statut Approved déclenche FL02.</description>
+    <formulas>
+        <name>CanApprove</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Permission.Approve_Time_Entry}</expression>
+    </formulas>
+    <interviewLabel>FL09 Presales Mass Approve {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>FL09 Presales Mass Approve</label>
+    <processType>Flow</processType>
     <screens>
         <name>Confirm_Screen</name>
         <label>Approbation en masse</label>
         <locationX>176</locationX>
-        <locationY>250</locationY>
+        <locationY>400</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -35,4 +63,22 @@
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
+    <screens>
+        <name>Denied_Screen</name>
+        <label>Accès refusé</label>
+        <locationX>352</locationX>
+        <locationY>150</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Denied_Text</name>
+            <fieldText>Cette action est réservée aux managers.</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <startElementReference>Check_Permission</startElementReference>
+    <status>Active</status>
 </Flow>
