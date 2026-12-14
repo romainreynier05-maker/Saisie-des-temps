@@ -7,13 +7,6 @@
     <processType>Flow</processType>
     <startElementReference>Approve_Entries</startElementReference>
     <status>Active</status>
-    <variables>
-        <name>recordIdsText</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
     <actionCalls>
         <name>Approve_Entries</name>
         <label>Approuver les entrées</label>
@@ -24,12 +17,6 @@
         <connector>
             <targetReference>Confirm_Screen</targetReference>
         </connector>
-        <inputParameters>
-            <name>recordIdsTexts</name>
-            <value>
-                <elementReference>recordIdsText</elementReference>
-            </value>
-        </inputParameters>
         <nameSegment>PresalesMassApprove</nameSegment>
     </actionCalls>
     <screens>
