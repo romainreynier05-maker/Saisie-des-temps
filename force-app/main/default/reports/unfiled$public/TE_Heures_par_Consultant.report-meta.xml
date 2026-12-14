@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
-    <columns><field>Presales_Time_Entry__c.Consultant__c</field></columns>
     <columns><field>Presales_Time_Entry__c.Date__c</field></columns>
     <columns><field>Presales_Time_Entry__c.Action_Code__c</field></columns>
     <columns><field>Presales_Time_Entry__c.Duration__c</field></columns>
     <columns><field>Presales_Time_Entry__c.Status__c</field></columns>
     <currency>EUR</currency>
     <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Presales_Time_Entry__c.Consultant__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
     <name>TE - Heures par consultant</name>
     <reportType>CustomEntity$Presales_Time_Entry__c</reportType>
     <scope>organization</scope>
